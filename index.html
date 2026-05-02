@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahmoud Mostafa | Full-Stack .NET Developer</title>
+    
+    <!-- Tailwind CSS v4 via Browser CDN -->
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Theme Init Script (Prevents FOUC) -->
+    <script>
+        // Default to dark mode if no preference is set, to maintain current appearance
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches) || !('theme' in localStorage)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @theme {
+            --color-background: var(--bg);
+            --color-card: var(--card);
+            --color-card-hover: var(--card-hover);
+            --color-border: var(--border);
+            --color-text-main: var(--text-main);
+            --color-text-muted: var(--text-muted);
+            --color-accent: #3b82f6; /* Blue-500 */
+            --color-accent-hover: #2563eb; /* Blue-600 */
+        }
+
+        :root {
+            /* Light Mode Default */
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --card-hover: #f1f5f9;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        html.dark {
+            /* Dark Mode */
+            --bg: #09090b;
+            --card: #18181b;
+            --card-hover: #27272a;
+            --border: #27272a;
+            --text-main: #fafafa;
+            --text-muted: #a1a1aa;
+        }
+        
+        /* Icon toggle styles */
+        .icon-sun { display: none; }
+        .icon-moon { display: block; }
+        html.dark .icon-sun { display: block; }
+        html.dark .icon-moon { display: none; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .section-container {
+            @apply max-w-6xl mx-auto px-6 py-24;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-500/30 selection:text-blue-200">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#home" class="text-xl font-bold tracking-tight hover:text-blue-400 transition-colors">Mahmoud Mostafa.</a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-6 text-sm font-medium text-text-muted">
+                <a href="#about" class="hover:text-text-main transition-colors">About</a>
+                <a href="#skills" class="hover:text-text-main transition-colors">Skills</a>
+                <a href="#experience" class="hover:text-text-main transition-colors">Experience</a>
+                <a href="#education" class="hover:text-text-main transition-colors">Education</a>
+                <a href="#certifications" class="hover:text-text-main transition-colors">Certifications</a>
+                <a href="#projects" class="hover:text-text-main transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-text-main transition-colors">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="text-text-muted hover:text-text-main p-2 rounded-lg bg-card border border-border hover:bg-card-hover transition-all" aria-label="Toggle Theme">
+                    <i data-lucide="sun" class="w-5 h-5 icon-sun"></i>
+                    <i data-lucide="moon" class="w-5 h-5 icon-moon"></i>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-text-muted hover:text-text-main p-2" id="mobile-menu-btn" aria-label="Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div class="lg:hidden hidden bg-card border-b border-border absolute w-full" id="mobile-menu">
+            <div class="px-6 py-4 flex flex-col space-y-4 text-sm font-medium text-text-muted">
+                <a href="#about" class="hover:text-text-main transition-colors mobile-link">About</a>
+                <a href="#skills" class="hover:text-text-main transition-colors mobile-link">Skills</a>
+                <a href="#experience" class="hover:text-text-main transition-colors mobile-link">Experience</a>
+                <a href="#education" class="hover:text-text-main transition-colors mobile-link">Education</a>
+                <a href="#certifications" class="hover:text-text-main transition-colors mobile-link">Certifications</a>
+                <a href="#projects" class="hover:text-text-main transition-colors mobile-link">Projects</a>
+                <a href="#contact" class="hover:text-text-main transition-colors mobile-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-background to-background"></div>
+        <div class="section-container relative z-10 flex flex-col items-center text-center animate-fade-in-up">
+            <img src="profile.jpg" alt="Mahmoud Mostafa" class="w-32 h-32 md:w-40 md:h-40 rounded-full mb-6 border-4 border-card shadow-2xl object-cover ring-2 ring-blue-500/50">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-8">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                <span>Available for new opportunities</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
+                Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">Mahmoud Mostafa</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-text-muted mb-10 max-w-2xl font-light">
+                Full-Stack Developer | ASP.NET Core & Angular
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#projects" class="px-8 py-3 rounded-lg bg-text-main text-background font-medium hover:bg-gray-200 transition-colors flex items-center justify-center gap-2">
+                    View Projects <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#contact" class="px-8 py-3 rounded-lg bg-card border border-border text-text-main font-medium hover:bg-card-hover transition-colors">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-card/30 border-y border-border/50">
+        <div class="section-container reveal">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">About Me</h2>
+                <div class="w-16 h-1 bg-blue-500 mx-auto mb-8 rounded-full"></div>
+                <p class="text-lg text-text-muted leading-relaxed">
+                    I am a Full-Stack Developer with 1.5+ years of experience building scalable web applications using <strong class="text-text-main font-medium">ASP.NET Core, Angular, Entity Framework Core, and SQL Server</strong>. I focus on clean architecture, SOLID principles, and building secure, maintainable systems. My expertise includes RESTful APIs, SignalR for real-time functionality, and robust JWT Authentication.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-container reveal">
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold mb-2">Technical Skills</h2>
+            <p class="text-text-muted">Technologies and tools I work with.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="skills-container">
+            <!-- Populated via JS -->
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="bg-card/30 border-y border-border/50">
+        <div class="section-container reveal">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-2">Experience</h2>
+                <p class="text-text-muted">My professional journey.</p>
+            </div>
+            
+            <div class="relative border-l border-border ml-4 md:ml-6 pl-8 py-2">
+                <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-[9px] top-4 ring-4 ring-background"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">Full-Stack .NET Developer</h3>
+                        <p class="text-blue-400 font-medium">CCS Company</p>
+                    </div>
+                    <span class="text-sm text-text-muted bg-card px-3 py-1 rounded-full border border-border mt-2 md:mt-0 w-max">Oct 2024 – Mar 2026</span>
+                </div>
+                <ul class="space-y-3 text-text-muted">
+                    <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0 mt-0.5"></i> Built robust CRUD systems with secure JWT authentication.</li>
+                    <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0 mt-0.5"></i> Designed and optimized scalable relational databases.</li>
+                    <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0 mt-0.5"></i> Delivered responsive, mobile-first frontend systems using Angular.</li>
+                    <li class="flex items-start gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0 mt-0.5"></i> Mentored and trained junior developers on best practices.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section-container reveal">
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold mb-2">Education</h2>
+            <p class="text-text-muted">My academic background.</p>
+        </div>
+        
+        <div class="relative border-l border-border ml-4 md:ml-6 pl-8 py-2">
+            <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-[9px] top-4 ring-4 ring-background"></div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-xl font-semibold">Bachelor of Computer and Artificial Intelligence</h3>
+                    <p class="text-blue-400 font-medium">Beni-Suef University</p>
+                </div>
+                <span class="text-sm text-text-muted bg-card px-3 py-1 rounded-full border border-border mt-2 md:mt-0 w-max">Sept 2019 – June 2023</span>
+            </div>
+            <p class="text-text-muted">GPA: 3.1 / 4.0 (Very Good)</p>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="bg-card/30 border-y border-border/50">
+        <div class="section-container reveal">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-2">Certifications & Training</h2>
+                <p class="text-text-muted">Professional courses and programs.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cert 1 -->
+                <div class="bg-card border border-border p-6 rounded-2xl hover:border-blue-500/50 transition-colors group">
+                    <div class="p-3 bg-blue-500/10 text-blue-400 w-max rounded-xl mb-4 group-hover:bg-blue-500 group-hover:text-background transition-colors">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Instructor Training Program</h3>
+                    <p class="text-text-muted text-sm mb-4">Computer Qualifying Center</p>
+                    <span class="text-xs font-medium text-blue-400 bg-blue-500/10 px-2 py-1 rounded-md">2025</span>
+                </div>
+                
+                <!-- Cert 2 -->
+                <div class="bg-card border border-border p-6 rounded-2xl hover:border-blue-500/50 transition-colors group">
+                    <div class="p-3 bg-blue-500/10 text-blue-400 w-max rounded-xl mb-4 group-hover:bg-blue-500 group-hover:text-background transition-colors">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">ASP.NET Full-Stack Development</h3>
+                    <p class="text-text-muted text-sm mb-4">ITI for Students</p>
+                    <span class="text-xs font-medium text-blue-400 bg-blue-500/10 px-2 py-1 rounded-md">2022</span>
+                </div>
+
+                <!-- Cert 3 -->
+                <div class="bg-card border border-border p-6 rounded-2xl hover:border-blue-500/50 transition-colors group">
+                    <div class="p-3 bg-blue-500/10 text-blue-400 w-max rounded-xl mb-4 group-hover:bg-blue-500 group-hover:text-background transition-colors">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">ASP.NET Full-Stack Development</h3>
+                    <p class="text-text-muted text-sm mb-4">Route Academy</p>
+                    <span class="text-xs font-medium text-blue-400 bg-blue-500/10 px-2 py-1 rounded-md">2021</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-container reveal">
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold mb-2">Featured Projects</h2>
+            <p class="text-text-muted">A selection of my recent work.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-container">
+            <!-- Populated via JS -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-card/30 border-t border-border/50">
+        <div class="section-container reveal">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">Let's Connect</h2>
+                <p class="text-text-muted mb-10">I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-12 flex-wrap">
+                    <a href="mailto:ma7moudmostafa224@gmail.com" class="flex items-center gap-3 text-text-muted hover:text-blue-400 transition-colors">
+                        <div class="p-3 bg-card border border-border rounded-lg"><i data-lucide="mail" class="w-5 h-5"></i></div>
+                        <span>Email Me</span>
+                    </a>
+                    <a href="tel:+201550331928" class="flex items-center gap-3 text-text-muted hover:text-blue-400 transition-colors">
+                        <div class="p-3 bg-card border border-border rounded-lg"><i data-lucide="phone" class="w-5 h-5"></i></div>
+                        <span>Call Me</span>
+                    </a>
+                    <a href="https://wa.me/201550331928" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-text-muted hover:text-[#25D366] transition-colors">
+                        <div class="p-3 bg-card border border-border rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" class="w-5 h-5"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>
+                        </div>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+
+                <div class="flex items-center justify-center gap-6">
+                    <a href="https://www.linkedin.com/in/mahmoudmostafa2001/" class="p-4 bg-card border border-border rounded-full text-text-muted hover:text-blue-400 hover:border-blue-500/50 transition-all hover:-translate-y-1" target="_blank" rel="noopener noreferrer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="https://github.com/MahmoudMostafa5" class="p-4 bg-card border border-border rounded-full text-text-muted hover:text-text-main hover:border-text-muted/50 transition-all hover:-translate-y-1" target="_blank" rel="noopener noreferrer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-border/50 py-8 text-center text-sm text-text-muted">
+        <p>&copy; 2026 Mahmoud Mostafa.</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201550331928" target="_blank" rel="noopener noreferrer" 
+       class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-3 rounded-full shadow-lg shadow-[#25D366]/30 hover:bg-[#20bd5c] transition-all duration-300 hover:scale-110 group flex items-center justify-center" aria-label="Contact on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16" class="w-7 h-7 group-hover:animate-pulse">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
